@@ -1,0 +1,7 @@
+# IDE files
+.idea/
+*.iml
+*.class
+target/
+*.log
+.DS_Store
