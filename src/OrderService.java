@@ -1,4 +1,4 @@
-// OrderService.java - 与Main.java并排
+// OrderService.java - 订单业务逻辑类（修复版）
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * 订单业务逻辑类
@@ -25,14 +24,28 @@ public class OrderService {
      * 初始化测试数据
      */
     public static void initTestData() {
-        // 创建测试用户
-        User user1 = new User("10001", "123456", "张三", "diner");
-        user1.setId(1L);
-        user1.setBalance(500.0);
+        users.clear();
+        orders.clear();
+        orderIdCounter = 1L;
 
-        User user2 = new User("10002", "123456", "李四", "diner");
+        // 创建测试用户
+        User user1 = new User();
+        user1.setId(1L);
+        user1.setUsername("10001");
+        user1.setPassword("123456");
+        user1.setRealName("张三");
+        user1.setRole("diner");
+        user1.setBalance(500.0);
+        user1.setStatus("active");
+
+        User user2 = new User();
         user2.setId(2L);
-        user2.setBalance(300.0);
+        user2.setUsername("10002");
+        user2.setPassword("123456");
+        user2.setRealName("李四");
+        user2.setRole("diner");
+        user2.setBalance(10.0);
+        user2.setStatus("active");
 
         users.add(user1);
         users.add(user2);
